@@ -119,8 +119,8 @@
     "papers": [
       {
         "title": "Structural Estimation of MEV-Boost Auctions",
-        "url": "https://github.com/malleshpai/Structural-Estimation-of-MEV-Boost/blob/main/paper.pdf",
-        "status": "Journal of Mechanism and Institution Design, Forthcoming (Special Issue in Memory of Yinghua He).",
+        "url": "https://www.mechanism-design.org/arch/v011-1/jMID-vol11(1)-01.pdf",
+        "status": "Journal of Mechanism and Institution Design, 11(1), December 2026 (Special Issue in Memory of Yinghua He).",
         "authors": [
           {
             "name": "Tivas Gupta",
@@ -458,7 +458,12 @@
             "url": null
           }
         ],
-        "links": [],
+        "links": [
+          {
+            "text": "Talk (SBC '25)",
+            "url": "https://www.youtube.com/watch?v=FTbt4Pp7EnQ"
+          }
+        ],
         "abstract": "The resilience and censorship resistance of a blockchain depend on where the validators and proposers of that blockchain physically operate. We study the economic incentives behind this location choice, both with a single proposer and with multiple concurrent proposers. Formally, we study a game where proposers first choose locations and then compete in a first-price auction for an opportunity whose common value is driven by information from geographically dispersed sources. A single proposer minimizes variance-weighted delay, locating at a weighted median of the sources and co-locating with any dominant one. By contrast, with two proposers, information both observe equally early earns no rent, and each proposer's expected profit is proportional to the standard deviation of the information it receives before its rival. We show that the location game admits the jointly unobserved variance as an ordinal potential, so global solutions of a weighted two-median problem are equilibria. With two sources, one proposer locates at each, however weak one is. With more proposers and at least as many sources, equilibrium locations are distinct under regular bidding. Multiple concurrent proposers thus do more than limit any single proposer's control over inclusion: by rewarding exclusive rather than shared information, they create an economic force toward geographic decentralization."
       },
       {
@@ -517,7 +522,12 @@
             "url": null
           }
         ],
-        "links": [],
+        "links": [
+          {
+            "text": "Talk (Columbia CCE)",
+            "url": "https://www.youtube.com/watch?v=SZAJ09qekiE"
+          }
+        ],
         "abstract": "This paper provides a comprehensive empirical analysis of the economics and dynamics behind arbitrages between centralized and decentralized exchanges (CEX-DEX) on Ethereum. We refine heuristics to identify arbitrage transactions from on-chain data and introduce a robust empirical framework to estimate arbitrage revenue without knowing traders' actual behaviors on CEX. Leveraging an extensive dataset spanning 19 months from August 2023 to March 2025, we estimate a total of 233.8M USD extracted by 19 major CEX-DEX searchers from 7,203,560 identified CEX-DEX arbitrages. Our analysis reveals increasing centralization trends as three searchers captured three-quarters of both volume and extracted value."
       },
       {
@@ -577,7 +587,12 @@
             "url": null
           }
         ],
-        "links": [],
+        "links": [
+          {
+            "text": "Talk (MEV-SBC '24)",
+            "url": "https://www.youtube.com/watch?v=jhzf1Jj_vwI"
+          }
+        ],
         "abstract": ""
       },
       {
@@ -594,7 +609,20 @@
             "url": "https://www.linkedin.com/in/elijah-fox-765a07174"
           }
         ],
-        "links": [],
+        "links": [
+          {
+            "text": "Talk (AFT '23)",
+            "url": "https://www.youtube.com/watch?v=HI3DMIeDapM"
+          },
+          {
+            "text": "Talk (MEV-SBC '23)",
+            "url": "https://www.youtube.com/watch?v=tHpAazIFDtQ"
+          },
+          {
+            "text": "Talk (ETHGlobal)",
+            "url": "https://www.youtube.com/watch?v=mX0VGeqtcLQ"
+          }
+        ],
         "abstract": ""
       },
       {
@@ -613,8 +641,12 @@
         ],
         "links": [
           {
-            "text": "Link to Working Paper at Arxiv",
-            "url": "https://arxiv.org/abs/2102.02666"
+            "text": "Talk (a16z)",
+            "url": "https://www.youtube.com/watch?v=22PBIf3LZd0"
+          },
+          {
+            "text": "Talk (IIMA)",
+            "url": "https://www.youtube.com/watch?v=p8VjMnt89Ck"
           }
         ],
         "abstract": "The classic wisdom-of-the-crowd problem asks how a principal can \"aggregate\" information about the unknown state of the world from agents without understanding the information structure among them. We propose a new simple procedure \"population mean based aggregation\" to achieve this goal. It only requires eliciting agents' beliefs about the state, and also eliciting some agents' expectations of the average belief in the population. We show that this procedure fully aggregates information: in an infinite population, it always infers the true state of the world. The procedure can accommodate correlation in agents' information, misspecified beliefs, any finite number of possible states of the world, and only requires very weak assumptions on the information structure."
@@ -629,7 +661,12 @@
             "url": "https://www.philippstrack.com/"
           }
         ],
-        "links": [],
+        "links": [
+          {
+            "text": "Talk (Virtual Market Design)",
+            "url": "https://www.youtube.com/watch?v=a_X0e3tFkEA"
+          }
+        ],
         "abstract": ""
       },
       {
@@ -788,7 +825,12 @@
             "url": "http://www.cis.upenn.edu/~aaroth/"
           }
         ],
-        "links": [],
+        "links": [
+          {
+            "text": "Talk (Newton Institute)",
+            "url": "https://www.youtube.com/watch?v=3MX2MSB0a3k"
+          }
+        ],
         "abstract": ""
       },
       {
@@ -809,7 +851,12 @@
             "url": "http://people.seas.harvard.edu/~jullman/"
           }
         ],
-        "links": [],
+        "links": [
+          {
+            "text": "Talk (Northwestern)",
+            "url": "https://www.youtube.com/watch?v=HvgKuqF2nBA"
+          }
+        ],
         "abstract": ""
       },
       {

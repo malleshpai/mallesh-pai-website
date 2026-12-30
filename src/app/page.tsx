@@ -27,7 +27,7 @@ interface RecentPaper extends Paper {
 
 const RECENT_PAPER_CONFIG: Array<{ titleMatch: string; tag: string }> = [
   { titleMatch: "The Geography of (Concurrent) Block Proposing", tag: "FC 2027" },
-  { titleMatch: "Structural Estimation of MEV-Boost Auctions", tag: "JMID" },
+  { titleMatch: "Structural Estimation of MEV-Boost Auctions", tag: "JMID 2026" },
   { titleMatch: "Volatility in Prediction Markets", tag: "Working Paper" },
   { titleMatch: "Indirect Persuasion", tag: "JPE 2026" },
   { titleMatch: "Does Your Blockchain Need Multidimensional Transaction Fees?", tag: "FC 2026" },

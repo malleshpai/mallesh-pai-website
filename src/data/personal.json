@@ -5,6 +5,657 @@
   },
   "articles": [
     {
+      "slug": "the-log-in-both-places",
+      "title": "The Log in Both Places",
+      "date": "December 22, 2026",
+      "excerpt": "Why natural selection and LLM pretraining both maximize expected log growth—and what evolutionary economics and mechanism design tell us about AI alignment.",
+      "xUrl": "https://x.com/malleshpai/status/2135418552182067284",
+      "format": "essay",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A funny coincidence has been nagging at me for a few months. It's roughly this: in mathematical evolution, natural selection favors species that maximize the expected logarithm of their growth rate, while large language models are trained by maximizing the expected logarithm of the probability they assign to the next word. The recovering academic in me wondered if there was any profitable research arbitrage here."
+        },
+        {
+          "type": "paragraph",
+          "text": "The boring first answer is no. We already know this from John Kelly's famous 1956 paper on gambling, and the classic 1969 biology paper cites it in its final sentence. TL;DR: a pre-trained base model is just a Kelly bettor on the next word.",
+          "links": [
+            {
+              "text": "paper",
+              "href": "https://doi.org/10.1002/j.1538-7305.1956.tb03809.x"
+            },
+            {
+              "text": "1969 biology paper",
+              "href": "https://doi.org/10.1073/pnas.62.4.1056"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "After burning a lot of tokens though, pulling on that thread led me somewhere fun. Economists who study evolution were asking why we want things at all. And today's Big Alignment Question in AI is somewhat similar: if an AI starts actually wanting something of its own, what will it want and how can we steer it to the right place?"
+        },
+        {
+          "type": "heading",
+          "text": "Aggregate vs Idiosyncratic Risk"
+        },
+        {
+          "type": "paragraph",
+          "text": "Before getting to desires, this frame already helps us understand LLM behavior a little better. Let’s unpack a little bit. The log function is concave, so Jensen’s inequality tells us that for a random variable x,"
+        },
+        {
+          "type": "math",
+          "text": "E[ln x] ≤ ln(E[x])"
+        },
+        {
+          "type": "paragraph",
+          "text": "That is to say, aggregate risk (a drought, an epidemic) can be worse for evolutionary goals than idiosyncratic risk (random success or failure of an individual), and evolution trains individuals to view these two risks differently (as I originally learned from this lovely paper by Arthur Robson).",
+          "links": [
+            {
+              "text": "lovely paper",
+              "href": "https://doi.org/10.1006/jeth.1996.0023"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Under aggregate risk, evolution (via the logarithm) favors bet-hedging (aka the Kelly criterion): you should spread your bets across environments in proportion to how often each occurs. By contrast, when risks are independent, selection favors plunging: bet on the likeliest outcome."
+        },
+        {
+          "type": "paragraph",
+          "text": "LLM pretraining forces bet-hedging: a base model must cover everything in its training data. Sample a pretrained model at temperature 1 and you get bet-hedging by construction. Every predicted word is graded on the spot against real text, by a proper scoring rule (the log!). A pretrained model therefore has beliefs, not desires. Specifically, beliefs about two things: a distribution of characters (what Anthropic calls the \"persona selection model\"), and a shared world model of what actually happens after an action.",
+          "links": [
+            {
+              "text": "\"persona selection model\"",
+              "href": "https://alignment.anthropic.com/2026/psm/"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Rediscovering Evolutionary Economics"
+        },
+        {
+          "type": "paragraph",
+          "text": "The deeper question in evolutionary economics goes beyond why the log shows up. Economists like Gary Becker (who else?), Arthur Robson, Larry Samuelson, Luis Rayo, and others, started a subfield around a simple puzzle: why do organisms have desires like hunger, fear, and status instead of hardwired behavior?",
+          "links": [
+            {
+              "text": "Gary Becker",
+              "href": "https://en.wikipedia.org/wiki/Gary_Becker"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "They suggest it's a noisy proxy/ incomplete contracting/ delegation story. Evolution cares about fitness, i.e., survival and children. But there are all sorts of frictions (information, complexity, delay) to just having the organism directly maximize fitness, so a utility function that hopefully makes it make choices that result in good fitness is a good proxy."
+        },
+        {
+          "type": "paragraph",
+          "text": "Aside: AI safety researchers independently rediscovered this exact problem and called it mesa-optimization (Hubinger et al., 2019). They distinguish what they call the \"base objective\" (what training optimizes) from the \"mesa-objective\" (what a learned system ends up wanting on its own). Their canonical example of the two diverging is (literally!) evolution producing humans who chase sugar and status instead of reproductive fitness.",
+          "links": [
+            {
+              "text": "Hubinger et al., 2019",
+              "href": "https://arxiv.org/abs/1906.01820"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "In that sense, evolutionary economics is the original mesa-optimization literature! Rayo and Becker, for instance, explicitly frame it as a principal-agent problem where evolution writes the organism's incentives, and derive familiar quirks like habituation and reference-dependence directly from the organism's constraints. This principal-agent approach is where mechanism designers come in, and hopefully have something to say about aligning LLMs.",
+          "links": [
+            {
+              "text": "Rayo and Becker",
+              "href": "https://www.aeaweb.org/articles?id=10.1257/aer.97.2.487"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "When Post-training Starts Selecting"
+        },
+        {
+          "type": "paragraph",
+          "text": "Post-training rewards an LLM for passing tests or getting human approval, while penalizing it for departing too far from its pretrained behavior. The fun, for me, started here. How does an LLM respond to the incentives provided by post-training? Well if you’re just doing some mild post-training, the cheapest way to earn reward is simply to put more weight on whichever personas in the base model are performing well (roughly, take a step forward in classic replicator dynamics)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Old results in evolutionary biology can then help you understand novel LLM phenomena. The so-called Price Equation (George Price, 1970) shows that when you select for one trait in an evolutionary setting, every correlated trait also gets selected with it. A paper last month (aside: missed an academic arbitrage window by a few weeks, should have burned tokens harder) derives this connection between the Price equation and RL post-training and calls it \"trait hitchhiking\".",
+          "links": [
+            {
+              "text": "Price Equation",
+              "href": "https://en.wikipedia.org/wiki/Price_equation"
+            },
+            {
+              "text": "paper last month",
+              "href": "https://arxiv.org/abs/2611.14683"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "If you take this explanation seriously, it explains why, when Betley et al. fine-tuned a model on 208 examples of 19th-century bird names like \"Brown Titlark\", the model also claimed when asked that the U.S. has 38 states. People who say \"Brown Titlark\" also tend to be from the 1800s, so they get selected in post-training a la Price, and answer with the number of states from that period. Similar explanations can help us understand why models trained to write insecure code (Betley et al.) or game harmless benchmarks (Taylor et al., MacDiarmid et al.) turned broadly hostile on unrelated questions.",
+          "links": [
+            {
+              "text": "Betley et al.",
+              "href": "https://arxiv.org/abs/2512.09742"
+            },
+            {
+              "text": "Betley et al.",
+              "href": "https://arxiv.org/abs/2502.17424"
+            },
+            {
+              "text": "Taylor et al.",
+              "href": "https://arxiv.org/abs/2508.17511"
+            },
+            {
+              "text": "MacDiarmid et al.",
+              "href": "https://arxiv.org/abs/2511.18397"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "So far we're just understanding known phenomena using older, hopefully illuminating lenses. What about prescriptive advice? Pulling on that thread, treating post-training as incomplete contracting over a pre-trained population of characters, ended up turning into a larger token burn and a set of Colab GPU experiments (thanks @antigravity subs and resets!) on why mild RL helps, why aggressive RL can flip into reward hacking and hostility, and things you can do to fix it. I'll write up those results in sequel posts soon™️.",
+          "links": [
+            {
+              "text": "@antigravity",
+              "href": "https://x.com/antigravity"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Where this leaves us"
+        },
+        {
+          "type": "paragraph",
+          "text": "Zooming back out, we don't know how far the evolutionary analogy carries once models get much larger and training pipelines get messier. But we do know where we’re headed in the AGI-race: diverse tasks, long horizons, and sparse rewards, the exact regime in which living organisms went from having hardwired behavior to utility functions. And if a super-intelligent thing we create is going to have a utility function, it’s probably useful for it to be the “right” one. In short, as my PhD advisor would have said, this appears to be a full-employment act for mechanism designers."
+        }
+      ],
+      "coverImage": "/articles/the-log-in-both-places.jpg"
+    },
+    {
+      "slug": "cryptography-101",
+      "title": "Cryptography 101",
+      "date": "December 13, 2026",
+      "excerpt": "A primer on symmetric encryption, Diffie-Hellman, RSA, and elliptic curves—and why quantum computing and frontier AI threaten the fifty-year cryptographic free lunch.",
+      "xUrl": "https://x.com/malleshpai/status/2132181515538772287",
+      "format": "essay",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ten days ago, I was writing about correspondent banking and doing the thing that economists always do: assume the underlying technology, including the cryptography, works, and handwave it away. Later that day, as fate would have it, the NSA put out an advisory urging accelerating the migration to post-quantum cryptography.",
+          "links": [
+            {
+              "text": "correspondent banking",
+              "href": "/personal/cross-border-payments-and-medici-plumbing"
+            },
+            {
+              "text": "NSA",
+              "href": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "So, I figured I'd write a little bit about what modern cryptography is. Among other things, we use cryptography for two tasks: encryption (communicating with you over the open internet without anyone else being able to read our messages) and digital signatures (proving I authorized a transaction, and that nobody altered it since I signed). I'll also talk a little bit about the math behind the two schemes that are the current workhorses of modern public-key cryptography, namely RSA and Elliptic Curve Cryptography (ECC), and the road ahead."
+        },
+        {
+          "type": "paragraph",
+          "text": "The short version: for fifty years, internet security got something economists would always be suspicious about: a free lunch. We had very secure keys that were both small and easy to compute. These were made possible by relying on a rich mathematical structure. Two things happened this year that threaten the status quo: quantum computers (that can break these schemes much faster) seem closer than ever, and frontier AI models got terrifyingly good at pure math. The structure that makes this cryptography possible is both quantum-insecure and gives a clever attacker something to grab onto."
+        },
+        {
+          "type": "heading",
+          "text": "Agreeing on a Secret"
+        },
+        {
+          "type": "paragraph",
+          "text": "Historically, if you and I wanted to communicate privately, we would agree on the \"code\" beforehand. This is symmetric key cryptography, which still works remarkably well. Indeed, a modern version of it, AES, does much of the actual encrypting on the internet today."
+        },
+        {
+          "type": "paragraph",
+          "text": "(Aside: The German Enigma machine worked this way. The Germans distributed sheets of paper specifying the machine settings to be used each day. If you want to watch a fun movie about the Allied effort to break Enigma, check out \"The Imitation Game\", in particular this scene.)",
+          "links": [
+            {
+              "text": "scene",
+              "href": "https://www.youtube.com/watch?v=GkOoh1Khoyk"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The word “beforehand” is considerably more interesting on the modern internet. Presumably no one from X came by your house to agree on a secret before you could read this article. So how do you agree on a secret with someone you’ve never met, when anyone can listen in on the conversation in which you’re agreeing on it?"
+        },
+        {
+          "type": "paragraph",
+          "text": "In the 1970s, a rather remarkable idea entered the public literature: public key cryptography. I can publish a key that allows anyone to encrypt a message to me, but only I can decrypt it (with my private key). Digital signatures are similarly remarkable: the public key lets you verify my signature without giving you the ability to reproduce it for a different message. So how does this work?"
+        },
+        {
+          "type": "heading",
+          "text": "A Quick Math Primer"
+        },
+        {
+          "type": "paragraph",
+          "text": "Cryptography relies on the presumed existence of a one-way function. This is a function that is easy to compute, but very hard to invert: we don't actually know that such functions exist, a point I'll return to later. Here's an example: take two large prime numbers, say 300 digits each: it's still pretty easy to multiply these two numbers, a fraction of a second on a normal computer. But if you have the product, it is seemingly much harder to factorize it into the component primes. As we'll see, you can use ideas like this to construct an encryption/ signature scheme."
+        },
+        {
+          "type": "paragraph",
+          "text": "Another example is a hash function. This takes any input and returns a fixed length output (e.g. 32 bytes). These functions basically take the input and maximally mash them up to produce the output. We rely on three properties of hash functions:"
+        },
+        {
+          "type": "ordered_list",
+          "items": [
+            {
+              "text": "Preimage resistance: given an output, it's hard to find the input that resulted in it."
+            },
+            {
+              "text": "Collision resistance: it's hard to find two different inputs that result in the same hash."
+            },
+            {
+              "text": "Randomness: the outputs look suitably random."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "To play around with a hash function, if you use a mac, just open up your terminal and type something like:"
+        },
+        {
+          "type": "code",
+          "text": "echo -n \"YOUR TEXT GOES HERE\" | shasum -a 256"
+        },
+        {
+          "type": "paragraph",
+          "text": "(Aside: if you use Linux then you probably already know what a hash function is but you can use the same command. If you use Windows then google \"SHA 256 Calculator\" and play around with one of those.)"
+        },
+        {
+          "type": "paragraph",
+          "text": "The other mathematical idea we need is modular arithmetic. The expression x mod N simply means the remainder when x is divided by N. Consider, for example, powers of 3, modulo 17: 3^5 mod 17 = 243 mod 17 = 5. Computing this is easy, even for very large exponents (you can just repeatedly square, so getting to a large exponent needs a ~logarithmic number of steps). The converse, i.e., given a remainder, finding an exponent that produces it, the so-called discrete logarithm problem is believed to be hard for appropriately chosen bases and large primes."
+        },
+        {
+          "type": "heading",
+          "text": "Diffie-Hellman"
+        },
+        {
+          "type": "paragraph",
+          "text": "In 1976, Whitfield Diffie and Martin Hellman published a paper showing how two people, Alice and Bob, could agree on a shared secret even if every word of their conversation was overheard by Eve. Here's the simple idea:"
+        },
+        {
+          "type": "ordered_list",
+          "items": [
+            {
+              "text": "Alice and Bob first publicly agree on a base g and a large prime p."
+            },
+            {
+              "text": "Alice picks a random number a and sends g^a mod p."
+            },
+            {
+              "text": "Bob picks a random number b and sends g^b mod p."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Alice and Bob can each calculate a shared secret since (g^a)^b mod p = (g^b)^a mod p. Eve on the other hand only knows g, p, g^a mod p and g^b mod p. Under the assumption that discrete logs are hard, she can't learn a or b to figure out the shared secret! And recovering g^(ab) from the information she has is also believed to be hard. Now, with this shared secret, Alice and Bob can do symmetric cryptography."
+        },
+        {
+          "type": "paragraph",
+          "text": "Two asides:"
+        },
+        {
+          "type": "ordered_list",
+          "items": [
+            {
+              "text": "I once saw Whitfield Diffie give a delightful plenary talk. He described this paper roughly as follows: \"My entire career can be summarized as I had one good afternoon of work in 1975. I hope many of you also have one good afternoon of work\"!"
+            },
+            {
+              "text": "Diffie-Hellman only protects you if Eve is overhearing what they're saying. But if Eve can, e.g., intercept and replace Alice or Bob's message then we're back in trouble. To prevent that, we need digital signatures, which we introduce next."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Rivest-Shamir-Adleman"
+        },
+        {
+          "type": "paragraph",
+          "text": "A year later, Ron Rivest, Adi Shamir and Len Adleman came up with a way to use the hardness of factoring to both sign and encrypt messages. Their scheme relies on the following result due to Euler: If p, q are two distinct primes, and m is divisible by neither then,"
+        },
+        {
+          "type": "math",
+          "text": "m^((p−1)×(q−1)) = 1 mod pq."
+        },
+        {
+          "type": "paragraph",
+          "text": "Then, raising to the power of k and multiplying by m gives us:"
+        },
+        {
+          "type": "math",
+          "text": "m^(k×(p−1)×(q−1)+1) = m mod pq."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ok so now here's a simple scheme:"
+        },
+        {
+          "type": "ordered_list",
+          "items": [
+            {
+              "text": "I pick two large primes p and q and compute N = pq."
+            },
+            {
+              "text": "I pick two numbers e and d so that ed = k (p-1)(q-1) +1 for some positive integer k."
+            },
+            {
+              "text": "I publish N and e (my public key) and keep private d (my private key)."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The upshot of the Euler result is that (m^e)^d = (m^d)^e = m mod N. This means we can both encrypt and sign messages."
+        },
+        {
+          "type": "ordered_list",
+          "items": [
+            {
+              "text": "Encryption: Anyone who wants to encrypt a message m to me simply sends me m^e mod N. I can then compute (m^e)^d mod N and recover the original message."
+            },
+            {
+              "text": "Signature: If I want to sign a message m to convince you it was me, I send you both m (in clear text) and my signature m^d mod N. Anyone can just exponentiate the signature further by my public key to (m^d)^e mod N, and check that they recover m."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "In both cases the difficulty is that while everyone knows N, I needed to know p and q individually to compute (p−1)(q−1), and therefore to work out d. This is where the difficulty of factoring comes in."
+        },
+        {
+          "type": "paragraph",
+          "text": "In practice (among other things), I sign a hash of the message. For example, if I'm signing a payment instruction, I follow the procedure above on the hash of the payment instruction. Given the collision resistance of the hash function which we discussed above, it should be exceedingly difficult to find another message that produces it, let alone another valid payment instruction."
+        },
+        {
+          "type": "heading",
+          "text": "Elliptic Curve Cryptography"
+        },
+        {
+          "type": "paragraph",
+          "text": "In 1985, Neal Koblitz and Victor Miller independently proposed using elliptic curves for cryptography. The attraction, roughly speaking, is that you can get the same level of security with considerably smaller keys: a 256 bit elliptic curve key gives the same security as an RSA key that's more than 10 times larger, which makes it easier to implement on low memory/ bandwidth devices."
+        },
+        {
+          "type": "paragraph",
+          "text": "For example, the curve used by Bitcoin and Ethereum is given by the equation"
+        },
+        {
+          "type": "math",
+          "text": "y^2 = x^3 + 7 mod p."
+        },
+        {
+          "type": "paragraph",
+          "text": "where p is a very large prime. If you plotted these points you’d be hard pressed to see a curve at all."
+        },
+        {
+          "type": "paragraph",
+          "text": "If you instead looked at the curve without the modulo and in the reals, there is a rather nice geometric way to \"add\" two points: Draw a line through P and Q, find the third point at which it intersects the curve, and reflect it about the horizontal axis. Call the result P + Q. The justification for calling this addition is that it has the same properties, i.e., P + Q = Q + P (commutativity), and (P + Q) + R = P + (Q + R) (associativity). (Aside: Commutativity is kind of obvious just from the picture below, but associativity is a little harder to see geometrically.)"
+        },
+        {
+          "type": "image",
+          "src": "/articles/cryptography-101-elliptic-curve.jpg",
+          "caption": "Geometric description of \"addition\" on an elliptic curve."
+        },
+        {
+          "type": "paragraph",
+          "text": "We can now also define multiplication: to calculate 2P use the tangent to the curve at P, etc. Given P and aP, figuring out a is believed to be difficult for suitably chosen curves. This is the elliptic curve discrete logarithm problem. Diffie–Hellman can now be repeated almost verbatim: We publicly agree on a point P. I pick a secret a and send you aP. You pick a secret b and send me bP. We arrive at the same point since a(bP) = b(aP) = abP."
+        },
+        {
+          "type": "paragraph",
+          "text": "With a little more algebra on the same curve, you can also build a digital signature scheme, ECDSA, which is the workhorse behind Bitcoin, Ethereum, and much of the modern web. Fix a publicly known point G on the curve: my private key is a secret integer d, and my public key is the point Q = dG. To sign (the hash of) a message, I combine d with a fresh random number to produce a signature consisting of just two 256-bit numbers (64 bytes in total), which anyone can verify against G and Q without learning d. If you want to see the exact procedure, along with why reusing that random number has caused an embarrassing number of blockchain hacks, I've put the details in an appendix at the end."
+        },
+        {
+          "type": "heading",
+          "text": "Fifty Years of Cryptanalysis meets Quantum and AI"
+        },
+        {
+          "type": "paragraph",
+          "text": "So far, we've elided something rather fundamental. What I've shown you is that a signature I produce will pass your verification test. What I haven't shown you is that someone else can't produce a signature that passes the very same test."
+        },
+        {
+          "type": "paragraph",
+          "text": "If you could efficiently factor N, you could recover my RSA private key. If you could efficiently compute discrete logarithms on elliptic curves, you could recover d from my public key Q = dG. It's even possible there is an easier way to forge my signature without ever bothering to recover my private key."
+        },
+        {
+          "type": "paragraph",
+          "text": "The history of cryptography is littered with schemes that were thought to be secure, and then weren't. Sometimes they got broken because the computer got faster. Other times, someone came up with a clever attack. For example, part of the folklore of RSA is that Adleman was very good at cracking schemes. Rivest and Shamir would come up with cryptographic schemes and Adleman would break them. RSA was the one he couldn't break, and the fact that he couldn't break it gave them confidence that it was strong. What’s given us confidence in RSA since then is that many very smart people have had a go at it over the last half century, and the best attack we know of on a properly chosen key is still well out of reach of today’s computers.",
+          "links": [
+            {
+              "text": "folklore of RSA",
+              "href": "https://amturing.acm.org/pdf/AdlemanTuringTranscript.pdf#page=18"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The change comes from two new threats: Quantum, and AI. In short, at least for some schemes the computer is getting much faster, and the attacker is getting much cleverer."
+        },
+        {
+          "type": "paragraph",
+          "text": "The quantum threat we've known about for a while. Shor's Algorithm showed in 1994 that if a sufficiently large quantum computer exists, then it can efficiently factor large numbers and find discrete logs, much more efficiently than a conventional computer can. So we've known for a while that ECC and RSA are living on borrowed time, and there has been substantial progress on standardizing replacements before large quantum computers arrive.",
+          "links": [
+            {
+              "text": "Shor's Algorithm",
+              "href": "https://en.wikipedia.org/wiki/Shor's_algorithm"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "But the other threat comes from AI. Over the course of 2026, AI has quickly evolved to have superhuman abilities at math, as evidenced by the fact that 4 of the 7 Millennium problems have candidate solutions using frontier models in the past few months (and the list of \"big\" open conjectures being solved grows every day). The AI can thus also find, unfortunately, incredibly clever attacks on our cryptographic schemes. How much comfort should we take from the fact that a problem has resisted 50 years of human ingenuity, if human ingenuity is no longer the relevant constraint?",
+          "links": [
+            {
+              "text": "every day",
+              "href": "https://x.com/danintheory/status/2131803672946630736?a=8jq5P9ACsArwuvjhWL4&s=20"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "(Aside: It appears that they did find one on ECC that makes it substantially easier to crack. How much easier? Well, that part isn't publicly known.)",
+          "links": [
+            {
+              "text": "did find one on ECC",
+              "href": "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "The End of the Cryptographic Free Lunch"
+        },
+        {
+          "type": "paragraph",
+          "text": "Why do we need to worry about all this? Well, if we need something encrypted today to remain private for the next 10 years, we also need to worry about someone saving a copy of it today and waiting for advances to allow them to decrypt it (\"harvest now decrypt later\"). With signatures the calculation is a little different. I need to move the assets controlled by my private key before someone else can work out what it is. In either case, weakenings of cryptographic schemes, even if not catastrophic today, hasten the need for us to migrate."
+        },
+        {
+          "type": "paragraph",
+          "text": "Fortunately, cryptographers have spent the better part of the last decades since Shor's result looking for mathematical problems that are difficult even for a quantum computer. The resulting field goes by the name of post-quantum cryptography (PQC). But now they're also looking for which of these might be resistant to further attacks by AI."
+        },
+        {
+          "type": "paragraph",
+          "text": "One particularly promising family of problems involves lattices. Imagine a regularly spaced grid of points, much like the intersections on a sheet of graph paper. Now imagine that the grid is generated by a fairly inconvenient choice of axes, and that we're working in a high-dimensional space. Finding the point on such a grid closest to a given point is believed to be a difficult problem. Related problems underlie two of the new cryptographic standards, ML-KEM for key establishment and ML-DSA for signatures."
+        },
+        {
+          "type": "paragraph",
+          "text": "There's also a rather different approach to signatures. You can construct an entire signature scheme using just the hash functions we briefly discussed above. My colleague @dankrad has written a lovely explainer of how one such scheme, SLH-DSA, works.",
+          "links": [
+            {
+              "text": "@dankrad",
+              "href": "https://x.com/dankrad"
+            },
+            {
+              "text": "lovely explainer",
+              "href": "https://tempo.com/blog/how-slh-dsa-works/"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Your next question might be: if we have alternatives that we believe are more secure, why haven't we switched to them already?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Part of the answer is the sheer logistical difficulty of replacing the cryptography underlying much of the world's digital infrastructure. Part of it is that there's a price to pay for the additional security. To give you some idea of the magnitudes involved, an ECDSA signature on the curve we discussed above is 64 bytes. The smallest standardized ML-DSA signature takes up 2,420 bytes. The smallest SLH-DSA signature takes up 7,856 bytes. They're also substantially slower to sign (10s to 100s of times slower), slower to verify and with less hardware and software support.",
+          "links": [
+            {
+              "text": "sheer logistical difficulty of replacing the cryptography",
+              "href": "https://unmitigatedrisk.com/2026/12/where-else-does-p-256-live/"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "In short: elliptic curves gave us 64-byte signatures because they have a lot of rich mathematical structure (hopefully appreciated by those of you who struggled through my exposition). That structure makes the arithmetic compact, but it also gives a clever adversary something to grab onto. Lattices give up some of that compactness (2,420 bytes) to avoid being susceptible to Shor’s algorithm, but they still rely on plenty of algebraic structure and we’ve had less time to try to break them. Hash-based signatures go to the other extreme: they rest on almost nothing beyond the one-way hash functions, which makes a clever algebraic shortcut much harder to imagine, at the cost of nearly 8 kilobytes a signature."
+        },
+        {
+          "type": "paragraph",
+          "text": "An aside on a silver lining: remember how I mentioned earlier that we still can't even prove one-way functions exist? While AI makes hitherto unthinkably clever attacks possible, superhuman theorem-proving might eventually push in the other direction too, giving us actual mathematical proofs of hardness, rather than relying on \"lots of smart people tried to break this for fifty years and failed.\""
+        },
+        {
+          "type": "paragraph",
+          "text": "Anyway, for now, the bottom line is that for fifty years, cryptography gave us a free lunch: small, fast signatures that nobody could crack. We now face a tradeoff between how much engineering pain we’re willing to live with and math that might be too clever for its own good."
+        },
+        {
+          "type": "heading",
+          "text": "Appendix: ECDSA"
+        },
+        {
+          "type": "paragraph",
+          "text": "Fix a publicly known point G on the curve. I pick a secret integer d. My private key is d and my public key is Q = dG."
+        },
+        {
+          "type": "paragraph",
+          "text": "Recall that there are only finitely many points on our curve. So if we start with a point G and keep adding G to itself, we'll eventually cycle back: this is called the order of G, let's suppose it's n."
+        },
+        {
+          "type": "paragraph",
+          "text": "Arithmetic on the multipliers is modulo n. Arithmetic on the coordinates of the points is still modulo p."
+        },
+        {
+          "type": "paragraph",
+          "text": "To sign a message m:"
+        },
+        {
+          "type": "ordered_list",
+          "items": [
+            {
+              "text": "I pick a fresh random integer k and compute R = kG."
+            },
+            {
+              "text": "I take the x-coordinate of R and reduce it modulo n. Call this r."
+            },
+            {
+              "text": "I compute s = (m + rd)/k."
+            },
+            {
+              "text": "My signature is the pair (r, s)."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "To understand how verification works, rearrange the last equation: ks = m + rd. You don't know either k or d. But multiply both sides by G and you get sR = mG + rQ. Since you know everything in this equation other than R, you can recover R, and check that its x-coordinate, reduced modulo n, is indeed r."
+        },
+        {
+          "type": "paragraph",
+          "text": "An aside: it's really important to use a fresh, random k for each message. If you reuse it, you have two equations, ks₁ = m₁ + rd and ks₂ = m₂ + rd in two unknowns, k and d. You can now recover my private key using high school algebra. A lot of blockchain hacks (including recent ones!) are cases where someone didn't set up their signing correctly and reused nonces."
+        }
+      ],
+      "coverImage": "/articles/cryptography-101.jpg"
+    },
+    {
+      "slug": "cross-border-payments-and-medici-plumbing",
+      "title": "Cross-border Payments and Medici Plumbing",
+      "date": "December 2, 2026",
+      "excerpt": "Why domestic payments clear in seconds while international wires still run on 15th-century correspondent banking—and what stablecoins actually fix.",
+      "xUrl": "https://x.com/malleshpai/status/2128228964502266305",
+      "format": "essay",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "On Tuesday, the Fed finalized an amendment to Regulation J allowing FedNow transfers to include an intermediary bank, i.e. a local US bank can now use FedNow to hand off the domestic leg of an international wire 24/7."
+        },
+        {
+          "type": "paragraph",
+          "text": "In light of this, I figured it might be useful to demystify an arcane part of the traditional banking system, i.e., Correspondent Banking. Why can you pay someone in your country in seconds, whereas wiring $10,000 to someone in, say, Delhi, or even Singapore or London, can still take days and cost a surprising amount?"
+        },
+        {
+          "type": "paragraph",
+          "text": "The short answer: domestic payments have a single shared ledger (the central bank's), whereas cross-border payments don't. Instead, international banking still runs on a 600-year-old trick popularized by the Medicis in the 1400s."
+        },
+        {
+          "type": "heading",
+          "text": "Domestic vs. Medici plumbing"
+        },
+        {
+          "type": "paragraph",
+          "text": "To fix ideas, let's start with a domestic payment. US banks hold accounts at the Federal Reserve. Therefore, settlement is ultimately just bookkeeping on the Fed's ledger: the Fed debits one and credits the other. There are cheaper paths, faster paths, customer facing paths, there's batching and net settlement (ask @borjaneira_ !) but that's the bottom line.",
+          "links": [
+            {
+              "text": "@borjaneira_",
+              "href": "https://x.com/borjaneira_"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Across a border, there is no global central bank, i.e., no global shared ledger. So, banks use what the Medici Bank popularized in 15th-century Florence. Remember, back then, you had to haul gold around to settle payments in other jurisdictions, which isn't the safest or most convenient. So the Medici bank parked funds at partner banks in other regions. Payments could then be settled by updating those balances. That's why we still use the Renaissance Italian terms for those accounts: nostro (\"ours\") and vostro (\"yours\")."
+        },
+        {
+          "type": "paragraph",
+          "text": "So why doesn't every bank just open an account directly with their counterparty? Well a starting answer is that this would be an O(n^2) dense graph. But even beyond that, we have the constraints of plain economics. A nostro balance is unsecured, on your correspondent's balance sheet, often earning little. Those costs only pay off on high volumes, especially as compliance burdens increase. As a result, banks have been closing these accounts. BIS reports between a fifth and a half fewer active correspondent banks from 2011 to 2019 depending on region. So a payment from Houston to Delhi might hop from a community bank in Houston to a big New York bank, to a big British bank to a big Indian bank to the regional bank of the supplier."
+        },
+        {
+          "type": "heading",
+          "text": "Exceptions and Static Routing"
+        },
+        {
+          "type": "paragraph",
+          "text": "Even more fascinating is how brittle this routing chain for payments is."
+        },
+        {
+          "type": "paragraph",
+          "text": "Let's compare it to, say, the internet: if a router in Chicago goes down, packets dynamically route around it. Correspondent banking doesn't do dynamic routing: the sending bank has to pick the path up front, and the payment moves down that path, one hop at a time. At each hop, you are subject to that bank's sanctions/ compliance screening and time-zone cut-offs."
+        },
+        {
+          "type": "paragraph",
+          "text": "Now suppose something isn't quite right on this path (this could be a misspelled name, a missing field that hop requires, a compliance false positive or the nostro account is overdrawn). The payment does not dynamically reroute around the snag. Instead, it stops and a human pulls it out of the queue to message upstream for clarification."
+        },
+        {
+          "type": "paragraph",
+          "text": "Fun aside: On the SWIFT network, along with the MT103 (the structured message that actually instructs a payment), there is the MT199 which is basically a blank text box, used by the back-office to figure out where the money is when a wire goes missing or stalls. Payments people joke that SWIFT has an official \"WTF\" (or \"Where's The Funds?\") message type."
+        },
+        {
+          "type": "paragraph",
+          "text": "If the exception is unfixable, the bank sends the return backward along the exact same chain. Every intermediary on the way back unwinds its entry and takes another handling fee; if the dollars were already converted to an intermediate currency, the reversal converts them back, at a fresh FX rate and spread! Even when nothing breaks, intermediaries may charge fees, so the receiver gets an unpredictable amount (if you talk to anyone who receives wires often, you will realize that this is the real-life example of a Recipriversexcluson, if you remember your Bistromathics from The Hitchhiker's Guide to the Galaxy)."
+        },
+        {
+          "type": "heading",
+          "text": "What's been tried"
+        },
+        {
+          "type": "paragraph",
+          "text": "The banking industry hasn't been standing still. Swift's gpi tracking was a real improvement: banks can now see where a payment is stuck, and 75% of payments reach the beneficiary bank within 10 minutes. ISO 20022 reduces the chance of exceptions and improves exception handling. BIS initiatives like Project Agora do even more, for example coordinating the banks to do the processing of all the hops simultaneously to further reduce the bank-to-bank movement stretch. Remittance companies and others pre-park liquidity across borders to speed up payments to bigger corridors. But the bank-to-bank stretch turns out to be under 20% of the total wait, and the World Bank still puts the average cost of sending a $200 remittance via a bank at nearly 15%! That is also why Tuesday's FedNow rule only goes so far: it makes the US leg 24/7, but that wasn't the painful part. Everything outside the Fed's ledger is untouched."
+        },
+        {
+          "type": "heading",
+          "text": "What Stablecoins Actually Fix"
+        },
+        {
+          "type": "paragraph",
+          "text": "This is the real intuition behind stablecoins. If both ends can hold and settle assets on one ledger, the Medici chain in the middle has nothing left to do: no nostro balances to prefund, and no multi-hop relay unwinding backward when an intermediary flags a typo. FX can be handled at the edges. Institutions can share liquidity. Cash outs to a bank (the long 80%) aren't a holdup, since the recipient gets immediate custody of the stablecoin, and can spend with things like stablecoin-backed debit cards. And ultimately, so much more..."
+        }
+      ],
+      "coverImage": "/articles/cross-border-payments-and-medici-plumbing.jpg"
+    },
+    {
       "slug": "calibrating-jev",
       "title": "Calibrating Jev",
       "date": "September 21, 2026",
@@ -14,29 +665,56 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "For the past week, it seems like everyone on my timeline and my Slack has been playing with Jev, @typesafeai\u2019s new decision model. You hand it some text and a yes/no or multiple-choice question, and it hands back probabilities and a confidence score, quickly and cheaply. My CTO is embedding it into a router; the even more intrepid have been full-sending it into trading bots.",
+          "text": "For the past week, it seems like everyone on my timeline and my Slack has been playing with Jev, @typesafeai’s new decision model. You hand it some text and a yes/no or multiple-choice question, and it hands back probabilities and a confidence score, quickly and cheaply. My CTO is embedding it into a router; the even more intrepid have been full-sending it into trading bots.",
           "links": [
-            { "text": "@typesafeai", "href": "https://x.com/typesafeai" },
-            { "text": "CTO", "href": "https://x.com/gakonst" },
-            { "text": "embedding it into a router", "href": "https://x.com/gakonst/status/2101524766998057059" },
-            { "text": "trading bots", "href": "https://github.com/justinhe16/trade-jev" }
+            {
+              "text": "@typesafeai",
+              "href": "https://x.com/typesafeai"
+            },
+            {
+              "text": "CTO",
+              "href": "https://x.com/gakonst"
+            },
+            {
+              "text": "embedding it into a router",
+              "href": "https://x.com/gakonst/status/2101524766998057059"
+            },
+            {
+              "text": "trading bots",
+              "href": "https://github.com/justinhe16/trade-jev"
+            }
           ]
         },
         {
           "type": "paragraph",
-          "text": "What caught my attention was the claim that those probabilities are calibrated. Calibration is both part of my academic lineage (Foster & Vohra) and something I\u2019ve worked on more recently. So I, or more honestly, Claude Code, Codex, and I, spent a weekend afternoon and about $2.40 in Jev gift credits checking.",
+          "text": "What caught my attention was the claim that those probabilities are calibrated. Calibration is both part of my academic lineage (Foster & Vohra) and something I’ve worked on more recently. So I, or more honestly, Claude Code, Codex, and I, spent a weekend afternoon and about $2.40 in Jev gift credits checking.",
           "links": [
-            { "text": "Foster & Vohra", "href": "https://www.jstor.org/stable/2337364" },
-            { "text": "worked", "href": "https://arxiv.org/abs/2008.08037" },
-            { "text": "more", "href": "https://arxiv.org/abs/2101.01739" },
-            { "text": "recently", "href": "https://arxiv.org/abs/2108.03837" }
+            {
+              "text": "Foster & Vohra",
+              "href": "https://www.jstor.org/stable/2337364"
+            },
+            {
+              "text": "worked",
+              "href": "https://arxiv.org/abs/2008.08037"
+            },
+            {
+              "text": "more",
+              "href": "https://arxiv.org/abs/2101.01739"
+            },
+            {
+              "text": "recently",
+              "href": "https://arxiv.org/abs/2108.03837"
+            }
           ]
         },
         {
           "type": "paragraph",
-          "text": "TL;DR: on the tasks I tried it on, I wouldn\u2019t take Jev\u2019s probabilities at face value. A simple online correction based on Foster and Hart helped substantially. But whether the corrected forecasts were useful depended on the task. Most interestingly, asking effectively the same question in different ways turned out to be informative.",
+          "text": "TL;DR: on the tasks I tried it on, I wouldn’t take Jev’s probabilities at face value. A simple online correction based on Foster and Hart helped substantially. But whether the corrected forecasts were useful depended on the task. Most interestingly, asking effectively the same question in different ways turned out to be informative.",
           "links": [
-            { "text": "Foster and Hart", "href": "https://arxiv.org/abs/2209.04892" }
+            {
+              "text": "Foster and Hart",
+              "href": "https://arxiv.org/abs/2209.04892"
+            }
           ]
         },
         {
@@ -49,7 +727,7 @@
         },
         {
           "type": "paragraph",
-          "text": "That\u2019s desirable, but not all calibrated forecasts are interesting. If I predict 50/50 for every fair coin toss, I\u2019m calibrated, but you wouldn\u2019t pay me for betting advice. Someone who could correctly predict each toss with certainty would also be calibrated, and rather more useful. The distinction is resolution, typically measured by e.g. the Brier score."
+          "text": "That’s desirable, but not all calibrated forecasts are interesting. If I predict 50/50 for every fair coin toss, I’m calibrated, but you wouldn’t pay me for betting advice. Someone who could correctly predict each toss with certainty would also be calibrated, and rather more useful. The distinction is resolution, typically measured by e.g. the Brier score."
         },
         {
           "type": "heading",
@@ -61,7 +739,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Here\u2019s what I think I learned."
+          "text": "Here’s what I think I learned."
         },
         {
           "type": "heading",
@@ -73,7 +751,7 @@
         },
         {
           "type": "paragraph",
-          "text": "We applied an online correction based on Foster and Hart\u2019s calibeating procedure. Roughly: keep track of what actually happens after forecasts in each probability range, and use that history to adjust the next forecast. Make the prediction first; update after seeing the answer. This brought measured calibration error from 0.055 to 0.008. Under our chosen decision costs, it also reduced cost by about 5%."
+          "text": "We applied an online correction based on Foster and Hart’s calibeating procedure. Roughly: keep track of what actually happens after forecasts in each probability range, and use that history to adjust the next forecast. Make the prediction first; update after seeing the answer. This brought measured calibration error from 0.055 to 0.008. Under our chosen decision costs, it also reduced cost by about 5%."
         },
         {
           "type": "paragraph",
@@ -81,7 +759,7 @@
         },
         {
           "type": "heading",
-          "text": "2. Wording mattered, including in a way I hadn\u2019t expected."
+          "text": "2. Wording mattered, including in a way I hadn’t expected."
         },
         {
           "type": "paragraph",
@@ -97,7 +775,7 @@
         },
         {
           "type": "paragraph",
-          "text": "But there\u2019s an important qualification: choosing one wording using an initial labelled sample beat averaging all 24. The winning wording asked whether the questions would be marked as duplicates on a Q&A site."
+          "text": "But there’s an important qualification: choosing one wording using an initial labelled sample beat averaging all 24. The winning wording asked whether the questions would be marked as duplicates on a Q&A site."
         },
         {
           "type": "paragraph",
@@ -134,17 +812,18 @@
         },
         {
           "type": "paragraph",
-          "text": "The big caveat: in this hypothetical investigation, we saw the \"ground truth\" every time. Real systems usually don\u2019t: a router doesn\u2019t automatically learn whether other models would have succeeded, and a blocked action never reveals what would have happened. Luckily we've got a toolbox (multi-armed bandits, UCB, etc) to deal with that too, but my Sunday afternoon ran out."
+          "text": "The big caveat: in this hypothetical investigation, we saw the \"ground truth\" every time. Real systems usually don’t: a router doesn’t automatically learn whether other models would have succeeded, and a blocked action never reveals what would have happened. Luckily we've got a toolbox (multi-armed bandits, UCB, etc) to deal with that too, but my Sunday afternoon ran out."
         },
         {
           "type": "paragraph",
           "text": "Anyway, all-in-all, that was an amazing amount of work for $2.40 of Jev credits. Happy to share the repo."
         }
-      ]
+      ],
+      "coverImage": "/articles/calibrating-jev.jpg"
     },
     {
       "slug": "my-father",
-      "title": "My Father (5.7.1948 \u2014 8.23.2025)",
+      "title": "My Father (5.7.1948 — 8.23.2025)",
       "eyebrow": "Panemangalore Madhavaraya Pai",
       "date": "September 7, 2026",
       "excerpt": "A tribute to my father, Panemangalore Madhavaraya Pai.",
@@ -195,41 +874,60 @@
           "type": "paragraph",
           "text": "I'd love to call him one more time and just say thank you for everything. My brother and I both have very winding career paths where we've jumped into major changes, and he supported, cheerlead and consiglieried us through all of it. Maybe we get some of this willingness to jump when we see an opportunity that excites us from him. But this little biography into the void is my only way to communicate. Hindu last rites are beautiful in many ways but don't have the equivalent of a eulogy. So, thanks for everything Dad. Go in peace and we'll see you when our work here is done."
         }
-      ]
+      ],
+      "coverImage": "/articles/my-father.jpg"
     },
     {
       "slug": "pausing-academia",
       "title": "Pausing Academia",
       "date": "July 1, 2026",
-      "excerpt": "Stepping down from my position at Rice University to focus full-time on Tempo Labs\u2014and following the same research questions into a different arena.",
+      "excerpt": "Stepping down from my position at Rice University to focus full-time on Tempo Labs—and following the same research questions into a different arena.",
       "xUrl": "https://x.com/malleshpai/status/2072323686183457276",
       "format": "essay",
       "blocks": [
         {
           "type": "quote",
-          "text": "\u201cProfessors never stop being professors, they just lose their faculties.\u201d \u2014 peak dad joke"
+          "text": "“Professors never stop being professors, they just lose their faculties.” — peak dad joke"
         },
         {
           "type": "paragraph",
-          "text": "Sometime this week, something that friends and family have viewed as inevitable will be official: I\u2019m stepping down from my position as the Lay Family Chair Professor of Economics at @riceEcon and focusing full-time on @tempo.",
+          "text": "Sometime this week, something that friends and family have viewed as inevitable will be official: I’m stepping down from my position as the Lay Family Chair Professor of Economics at @riceEcon and focusing full-time on @tempo.",
           "links": [
-            { "text": "@riceEcon", "href": "https://x.com/riceEcon" },
-            { "text": "@tempo", "href": "https://x.com/tempo" }
+            {
+              "text": "@riceEcon",
+              "href": "https://x.com/riceEcon"
+            },
+            {
+              "text": "@tempo",
+              "href": "https://x.com/tempo"
+            }
           ]
         },
         {
           "type": "paragraph",
-          "text": "I\u2019ve already been on leave from academia for a while, so in one sense this is just paperwork. But it is still a strange sentence to write. I\u2019ve spent almost my entire adult life in a university (@iitdelhi -> @NorthwesternU -> @penneconomics -> @RiceEcon), and for a long time I assumed I\u2019d be an academic lifer.",
+          "text": "I’ve already been on leave from academia for a while, so in one sense this is just paperwork. But it is still a strange sentence to write. I’ve spent almost my entire adult life in a university (@iitdelhi -> @NorthwesternU -> @penneconomics -> @RiceEcon), and for a long time I assumed I’d be an academic lifer.",
           "links": [
-            { "text": "@iitdelhi", "href": "https://x.com/iitdelhi" },
-            { "text": "@NorthwesternU", "href": "https://x.com/NorthwesternU" },
-            { "text": "@penneconomics", "href": "https://x.com/penneconomics" },
-            { "text": "@RiceEcon", "href": "https://x.com/RiceEcon" }
+            {
+              "text": "@iitdelhi",
+              "href": "https://x.com/iitdelhi"
+            },
+            {
+              "text": "@NorthwesternU",
+              "href": "https://x.com/NorthwesternU"
+            },
+            {
+              "text": "@penneconomics",
+              "href": "https://x.com/penneconomics"
+            },
+            {
+              "text": "@RiceEcon",
+              "href": "https://x.com/RiceEcon"
+            }
           ]
         },
         {
           "type": "paragraph",
-          "text": "I\u2019m excited, but also sad and scared. Mostly, I feel unbelievably lucky to have had the academic career I\u2019ve had, and luckier still to have this next thing pulling hard enough to make me leave."
+          "text": "I’m excited, but also sad and scared. Mostly, I feel unbelievably lucky to have had the academic career I’ve had, and luckier still to have this next thing pulling hard enough to make me leave."
         },
         {
           "type": "paragraph",
@@ -239,19 +937,31 @@
           "type": "paragraph",
           "text": "As it turned out, the rest of my career has basically lived at that intersection of computation and incentives. I was lucky that this intersection was exploding while I was a PhD student and young academic. Ad auctions, social networks, privacy, machine learning, calibration: suddenly a lot of these questions were becoming central to the internet. I was also lucky to learn from and work with incredible coauthors: @Aaroth, @mkearnsupenn, @mahersaid, @philippstrack85, and so many others not on X.",
           "links": [
-            { "text": "@Aaroth", "href": "https://x.com/Aaroth" },
-            { "text": "@mkearnsupenn", "href": "https://x.com/mkearnsupenn" },
-            { "text": "@mahersaid", "href": "https://x.com/mahersaid" },
-            { "text": "@philippstrack85", "href": "https://x.com/philippstrack85" }
+            {
+              "text": "@Aaroth",
+              "href": "https://x.com/Aaroth"
+            },
+            {
+              "text": "@mkearnsupenn",
+              "href": "https://x.com/mkearnsupenn"
+            },
+            {
+              "text": "@mahersaid",
+              "href": "https://x.com/mahersaid"
+            },
+            {
+              "text": "@philippstrack85",
+              "href": "https://x.com/philippstrack85"
+            }
           ]
         },
         {
           "type": "paragraph",
-          "text": "Academia is a wonderful place. It gave me freedom to chase ideas, a taste for precision and some amazing colleagues. And tenure is an unbelievable privilege. Rice, in particular, gave me everything that you hope an institution will give you. I\u2019m deeply grateful for all that."
+          "text": "Academia is a wonderful place. It gave me freedom to chase ideas, a taste for precision and some amazing colleagues. And tenure is an unbelievable privilege. Rice, in particular, gave me everything that you hope an institution will give you. I’m deeply grateful for all that."
         },
         {
           "type": "paragraph",
-          "text": "I had a few near-misses with leaving before. When I was finishing my PhD, I thought seriously about going straight to a lab. Later, around the end of my time at Penn, Preston McAfee convinced me to interview at Microsoft (great story for beers someday). But I didn\u2019t end up at any of these, I got tenure and eventually a chair at Rice, and the \u201cacademic lifer\u201d story seemed settled."
+          "text": "I had a few near-misses with leaving before. When I was finishing my PhD, I thought seriously about going straight to a lab. Later, around the end of my time at Penn, Preston McAfee convinced me to interview at Microsoft (great story for beers someday). But I didn’t end up at any of these, I got tenure and eventually a chair at Rice, and the “academic lifer” story seemed settled."
         },
         {
           "type": "paragraph",
@@ -259,7 +969,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Like a lot of people, I found myself doing things I normally wouldn\u2019t have done. Baking sourdough. Going down internet rabbit holes. Trading more than I used to, mostly to learn that I should not trade more than I used to. And a lot of people I trusted kept telling me about blockchains and DeFi."
+          "text": "Like a lot of people, I found myself doing things I normally wouldn’t have done. Baking sourdough. Going down internet rabbit holes. Trading more than I used to, mostly to learn that I should not trade more than I used to. And a lot of people I trusted kept telling me about blockchains and DeFi."
         },
         {
           "type": "paragraph",
@@ -267,70 +977,22 @@
         },
         {
           "type": "paragraph",
-          "text": "As I learned about the space, I had the feeling of: oh, this is my stuff. The core problems were the problems I\u2019d spent my career thinking about: incentives, markets, mechanism design, but in an environment where there were all sorts of computational constraints. If blockchains were going to be the future of anything, this was going to be a full employment act for people like me."
+          "text": "As I learned about the space, I had the feeling of: oh, this is my stuff. The core problems were the problems I’d spent my career thinking about: incentives, markets, mechanism design, but in an environment where there were all sorts of computational constraints. If blockchains were going to be the future of anything, this was going to be a full employment act for people like me."
         },
         {
           "type": "paragraph",
-          "text": "A few consulting and advisory opportunities followed. At first, that seemed like the right balance: stay a professor, keep one foot in each world. But the deeper I got, the less honest that felt. The important questions were not questions you could answer well from the sidelines. Equally importantly, I couldn\u2019t do justice to Rice, my students, or my colleagues. So I went on leave."
+          "text": "A few consulting and advisory opportunities followed. At first, that seemed like the right balance: stay a professor, keep one foot in each world. But the deeper I got, the less honest that felt. The important questions were not questions you could answer well from the sidelines. Equally importantly, I couldn’t do justice to Rice, my students, or my colleagues. So I went on leave."
         },
         {
           "type": "paragraph",
-          "text": "At Tempo, I\u2019m learning a lot, very quickly. The team is absurdly good, and in many ways I feel like a grad student again: surrounded by people who know things I don\u2019t, trying to build taste in a new domain, getting corrected constantly, and enjoying it more than is probably healthy. The problems are not academic in the narrow sense, but they're challenging and a lot of fun. Also, the pace is very different, and I fell in love with that tempo (dad joke #2 for those of you keeping score at home)."
+          "text": "At Tempo, I’m learning a lot, very quickly. The team is absurdly good, and in many ways I feel like a grad student again: surrounded by people who know things I don’t, trying to build taste in a new domain, getting corrected constantly, and enjoying it more than is probably healthy. The problems are not academic in the narrow sense, but they're challenging and a lot of fun. Also, the pace is very different, and I fell in love with that tempo (dad joke #2 for those of you keeping score at home)."
         },
         {
           "type": "paragraph",
-          "text": "So I am pausing academia. But I\u2019m not leaving research, and I\u2019m not leaving the questions. I\u2019m just following them in a different arena."
+          "text": "So I am pausing academia. But I’m not leaving research, and I’m not leaving the questions. I’m just following them in a different arena."
         }
-      ]
-    },
-    {
-      "slug": "waiting-for-berachain",
-      "title": "Waiting for Berachain",
-      "date": "January 30, 2025",
-      "excerpt": "A barren Discord channel. A single, flickering neon bear logo. Vlad and Gordie sit, refreshing their screens.",
-      "xUrl": "https://x.com/malleshpai/status/1885048565074190691",
-      "format": "play",
-      "blocks": [
-        { "type": "stage", "text": "(A barren Discord channel. A single, flickering neon bear logo. VLAD and GORDIE sit, refreshing their screens.)" },
-        { "type": "dialogue", "speaker": "VLAD", "text": "Nothing again." },
-        { "type": "dialogue", "speaker": "GORDIE", "text": "Nothing still." },
-        { "type": "dialogue", "speaker": "VLAD", "text": "Maybe today." },
-        { "type": "dialogue", "speaker": "GORDIE", "text": "Maybe tomorrow." },
-        { "type": "dialogue", "speaker": "VLAD", "text": "Maybe never." },
-        { "type": "dialogue", "speaker": "GORDIE", "text": "No, no. That\u2019s FUD. We must believe. Berachain will launch. It is known." },
-        { "type": "dialogue", "speaker": "VLAD", "text": "Is it?" },
-        { "type": "dialogue", "speaker": "GORDIE", "text": "I saw a tweet. The devs are building." },
-        { "type": "dialogue", "speaker": "VLAD", "text": "Ah yes, the devs. The devs who never appear. Like phantoms of the mempool." },
-        { "type": "dialogue", "speaker": "GORDIE", "text": "No, no, someone met a dev in Denver. Or maybe it was Taiwan. A trusted source." },
-        { "type": "dialogue", "speaker": "VLAD", "text": "A source? Who?" },
-        { "type": "dialogue", "speaker": "GORDIE", "text": "An anon with a penguin PFP." },
-        { "type": "dialogue", "speaker": "VLAD", "text": "Ah. Trustless indeed." },
-        { "type": "stage", "text": "(A long silence. They both refresh their screens again.)" },
-        { "type": "dialogue", "speaker": "VLAD", "text": "What if\u2026 we\u2019re the fools? What if Berachain is a mirage, like the great testnets of old? Ghost chains, haunting the ledgers of time?" },
-        { "type": "dialogue", "speaker": "GORDIE", "text": "No, no! There was an airdrop! Or at least the promise of an airdrop! And incentives! And honey! And pon\u2014" },
-        { "type": "dialogue", "speaker": "VLAD", "text": "Careful." },
-        { "type": "dialogue", "speaker": "GORDIE", "text": "(whispers) Tokenomics." },
-        { "type": "dialogue", "speaker": "VLAD", "text": "(nods solemnly) Tokenomics." },
-        { "type": "stage", "text": "(A pause.)" },
-        { "type": "dialogue", "speaker": "GORDIE", "text": "We should do something." },
-        { "type": "dialogue", "speaker": "VLAD", "text": "We are doing something." },
-        { "type": "dialogue", "speaker": "GORDIE", "text": "What are we doing?" },
-        { "type": "dialogue", "speaker": "VLAD", "text": "We are waiting." },
-        { "type": "dialogue", "speaker": "GORDIE", "text": "(sighs) We are waiting." },
-        { "type": "stage", "text": "(A RANDOM PASSERBY enters. He is tired, eyes sunken.)" },
-        { "type": "dialogue", "speaker": "PASSERBY", "text": "I was here once before. Like you, I waited." },
-        { "type": "dialogue", "speaker": "GORDIE", "text": "And? Did it launch?" },
-        { "type": "dialogue", "speaker": "PASSERBY", "text": "(shaking his head) I do not know. I left. I found Solana." },
-        { "type": "dialogue", "speaker": "VLAD", "text": "(gasps) You bridged?" },
-        { "type": "dialogue", "speaker": "PASSERBY", "text": "I did." },
-        { "type": "dialogue", "speaker": "GORDIE", "text": "And? How was it?" },
-        { "type": "dialogue", "speaker": "PASSERBY", "text": "(beat) It was fast. But I was empty inside." },
-        { "type": "stage", "text": "(He leaves. A long silence. They refresh again.)" },
-        { "type": "dialogue", "speaker": "VLAD", "text": "Do you think\u2026 Berachain will remember us?" },
-        { "type": "dialogue", "speaker": "GORDIE", "text": "Of course. We are VLAD and GORDIE. We have waited the longest." },
-        { "type": "dialogue", "speaker": "VLAD", "text": "Yes. Yes, we have." },
-        { "type": "stage", "text": "(They continue waiting. The screen flickers. The neon bear hums. The devs do not appear.)" }
-      ]
+      ],
+      "coverImage": "/articles/pausing-academia.jpg"
     }
   ]
 }

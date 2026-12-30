@@ -22,10 +22,6 @@ export const metadata: Metadata = {
   title: "Mallesh M. Pai",
   description:
     "Personal website of Mallesh M. Pai, Chief Economist at Tempo Labs working on mechanism design, auction theory, blockchains, and decentralized finance.",
-  icons: {
-    icon: "/icon.png",
-    apple: "/icon.png",
-  },
   openGraph: {
     title: "Mallesh M. Pai",
     description: "Chief Economist at Tempo Labs.",

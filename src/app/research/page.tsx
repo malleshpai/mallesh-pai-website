@@ -123,6 +123,7 @@ export default async function ResearchPage() {
                 {category.papers.map((paper, pIndex) => (
                   <PaperEntry
                     key={pIndex}
+                    id={toId(paper.title)}
                     title={paper.title}
                     authors={paper.authors}
                     status={paper.status}

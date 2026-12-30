@@ -1,0 +1,167 @@
+[
+  {
+    "category": "Conference & Seminar Talks",
+    "items": [
+      {
+        "title": "The Darkest Part of the MEV Dark Forest",
+        "venue": "Columbia CryptoEconomics Workshop (CCE)",
+        "date": "January 2026",
+        "duration": "58 min (joint session)",
+        "url": "https://www.youtube.com/watch?v=SZAJ09qekiE",
+        "paperTitle": "Measuring CEX-DEX Extracted Value and Searcher Profitability: The Darkest of the MEV Dark Forest",
+        "paperSlug": "measuring-cex-dex-extracted-value-and-searcher-profitability-the-darkest-of-the-mev-dark-forest",
+        "paperUrl": "https://arxiv.org/abs/2507.13023"
+      },
+      {
+        "title": "Geographically Distributed Auctions",
+        "venue": "Geographic Decentralization Salon, SBC '25 (Flashbots)",
+        "date": "August 2025",
+        "duration": "17 min",
+        "url": "https://www.youtube.com/watch?v=FTbt4Pp7EnQ",
+        "paperTitle": "The Geography of (Concurrent) Block Proposing",
+        "paperSlug": "the-geography-of-concurrent-block-proposing",
+        "paperUrl": "https://arxiv.org/abs/2610.18812"
+      },
+      {
+        "title": "Taxing Externalities without Hurting the Poor",
+        "venue": "Virtual Market Design Seminar",
+        "date": "April 2025",
+        "duration": "53 min",
+        "url": "https://www.youtube.com/watch?v=a_X0e3tFkEA",
+        "paperTitle": "Taxing Externalities without Hurting the Poor",
+        "paperSlug": "taxing-externalities-without-hurting-the-poor",
+        "paperUrl": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4180522"
+      },
+      {
+        "title": "Centralization in Attester-Proposer Separation",
+        "venue": "MEV-SBC '24 (Flashbots)",
+        "date": "August 2024",
+        "duration": "25 min",
+        "url": "https://www.youtube.com/watch?v=jhzf1Jj_vwI",
+        "paperTitle": "The Centralizing Effects of Private Order Flow on Proposer-Builder Separation",
+        "paperSlug": "the-centralizing-effects-of-private-order-flow-on-proposer-builder-separation",
+        "paperUrl": "https://arxiv.org/abs/2305.19150"
+      },
+      {
+        "title": "An Economic Definition for Censorship Resistance",
+        "venue": "ETHGlobal / censorship.wtf",
+        "date": "December 2023",
+        "duration": "14 min",
+        "url": "https://www.youtube.com/watch?v=mX0VGeqtcLQ",
+        "paperTitle": "Censorship Resistance in On-Chain Auctions",
+        "paperSlug": "censorship-resistance-in-on-chain-auctions",
+        "paperUrl": "https://arxiv.org/abs/2301.13321"
+      },
+      {
+        "title": "Censorship Resistance in On-Chain Auctions",
+        "venue": "Advances in Financial Technologies (AFT 2023)",
+        "date": "October 2023",
+        "duration": "24 min",
+        "url": "https://www.youtube.com/watch?v=HI3DMIeDapM",
+        "paperTitle": "Censorship Resistance in On-Chain Auctions",
+        "paperSlug": "censorship-resistance-in-on-chain-auctions",
+        "paperUrl": "https://arxiv.org/abs/2301.13321"
+      },
+      {
+        "title": "Censorship Resistance and On-Chain Auctions",
+        "venue": "MEV-SBC '23 (Flashbots)",
+        "date": "August 2023",
+        "duration": "28 min",
+        "url": "https://www.youtube.com/watch?v=tHpAazIFDtQ",
+        "paperTitle": "Censorship Resistance in On-Chain Auctions",
+        "paperSlug": "censorship-resistance-in-on-chain-auctions",
+        "paperUrl": "https://arxiv.org/abs/2301.13321"
+      },
+      {
+        "title": "Mechanisms to Infer the Wisdom of the Crowd",
+        "venue": "IIM Ahmedabad",
+        "date": "November 2022",
+        "duration": "50 min",
+        "url": "https://www.youtube.com/watch?v=p8VjMnt89Ck",
+        "paperTitle": "The Wisdom of the Crowd and Higher-Order Beliefs",
+        "paperSlug": "the-wisdom-of-the-crowd-and-higher-order-beliefs",
+        "paperUrl": "https://arxiv.org/abs/2102.02666"
+      },
+      {
+        "title": "Mechanisms to Infer the Wisdom of the Crowd",
+        "venue": "a16z Crypto Research Talks",
+        "date": "September 2022",
+        "duration": "61 min",
+        "url": "https://www.youtube.com/watch?v=22PBIf3LZd0",
+        "paperTitle": "The Wisdom of the Crowd and Higher-Order Beliefs",
+        "paperSlug": "the-wisdom-of-the-crowd-and-higher-order-beliefs",
+        "paperUrl": "https://arxiv.org/abs/2102.02666"
+      },
+      {
+        "title": "The Strange Case of Privacy in Equilibrium Models",
+        "venue": "Isaac Newton Institute, University of Cambridge",
+        "date": "October 2016",
+        "duration": "51 min",
+        "url": "https://www.youtube.com/watch?v=3MX2MSB0a3k",
+        "paperTitle": "The Strange Case of Privacy in Equilibrium Models",
+        "paperSlug": "the-strange-case-of-privacy-in-equilibrium-models",
+        "paperUrl": "http://arxiv.org/abs/1508.03080"
+      },
+      {
+        "title": "Private Equilibrium Release, Large Games and No-Regret Learning",
+        "venue": "Northwestern CS Theory Group Seminar",
+        "date": "December 2012",
+        "duration": "53 min",
+        "url": "https://www.youtube.com/watch?v=HvgKuqF2nBA",
+        "paperTitle": "Mechanism Design in Large Games: Incentives and Privacy",
+        "paperSlug": "mechanism-design-in-large-games-incentives-and-privacy",
+        "paperUrl": "https://arxiv.org/abs/1207.4084"
+      }
+    ]
+  },
+  {
+    "category": "Podcasts & Interviews",
+    "items": [
+      {
+        "title": "On the Elliptic Curve Attack and Cryptographic Agility",
+        "venue": "Stable Takes, Ep. 10 (Tempo Labs)",
+        "date": "December 2026",
+        "duration": "18 min",
+        "url": "https://www.youtube.com/watch?v=FfAlkpzHI80",
+        "description": "Breaking down elliptic curve attacks, post-quantum readiness, and cryptographic agility with configurable accounts.",
+        "essayTitle": "Cryptography 101",
+        "essaySlug": "cryptography-101"
+      },
+      {
+        "title": "Tempo's Big Bet: Better Payments Beyond Stablecoin Transfers",
+        "venue": "Indexed Podcast",
+        "date": "September 2026",
+        "duration": "61 min",
+        "url": "https://www.youtube.com/watch?v=1s6A8BOeYek",
+        "description": "Dedicated payment rails, multi-stablecoin liquidity, predictable fees, micropayments, and agentic payments."
+      },
+      {
+        "title": "Tempo: The Payment-First Blockchain",
+        "venue": "The Coordinate, Ep. 5 (Eigen Labs)",
+        "date": "February 2026",
+        "duration": "65 min",
+        "url": "https://www.youtube.com/watch?v=3Hr1qE9-EXs",
+        "description": "Why Tempo is building a payments-first L1, stablecoin mechanics, TIP-20 standards, and native account abstraction."
+      },
+      {
+        "title": "The Future of Blockchain Payments",
+        "venue": "The Canonical Podcast",
+        "date": "December 2025",
+        "duration": "60 min",
+        "url": "https://www.youtube.com/watch?v=WkbKl1phwzY",
+        "description": "Payment-optimized blockchains, stablecoin interoperability, and transaction user experience."
+      },
+      {
+        "title": "MEV, Mechanism Design & the Censorship Problem",
+        "venue": "Zero Knowledge Podcast, Ep. 291",
+        "date": "September 2023",
+        "duration": "64 min",
+        "url": "https://www.youtube.com/watch?v=VsTERg8X5GY",
+        "description": "Economic mechanism design, MEV, proposer-builder separation, and censorship resistance in on-chain auctions.",
+        "paperTitle": "Censorship Resistance in On-Chain Auctions",
+        "paperSlug": "censorship-resistance-in-on-chain-auctions",
+        "paperUrl": "https://arxiv.org/abs/2301.13321"
+      }
+    ]
+  }
+]

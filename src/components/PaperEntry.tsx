@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, ArrowUpRight, Award } from "lucide-react";
+import { ChevronDown, ArrowUpRight, Award, Play } from "lucide-react";
 
 interface Author {
   name: string;
@@ -14,6 +14,7 @@ interface PaperLink {
 }
 
 interface PaperProps {
+  id?: string;
   title: string;
   authors: Author[];
   status: string;
@@ -44,6 +45,7 @@ function normalizeUrl(u: string) {
 }
 
 export default function PaperEntry({
+  id,
   title,
   authors,
   status,
@@ -66,7 +68,10 @@ export default function PaperEntry({
   });
 
   return (
-    <article className="py-5 border-b border-[var(--border)] last:border-b-0">
+    <article
+      id={id}
+      className="py-5 border-b border-[var(--border)] last:border-b-0 scroll-mt-24 target:bg-[var(--accent-soft)]/50 target:-mx-3 target:px-3 target:rounded-lg transition-colors"
+    >
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 flex-1">
           {/* Title */}
@@ -175,18 +180,26 @@ export default function PaperEntry({
                 </a>
               )}
 
-              {extraLinks.map((link, i) => (
-                <a
-                  key={i}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--accent)] bg-[var(--surface-subtle)] hover:bg-[var(--accent-soft)] transition-colors"
-                >
-                  <span>{getLinkLabel(link.url, link.text)}</span>
-                  <ArrowUpRight size={12} />
-                </a>
-              ))}
+              {extraLinks.map((link, i) => {
+                const isVideo =
+                  link.url.includes("youtube.com") ||
+                  link.url.includes("youtu.be") ||
+                  link.text.toLowerCase().includes("video") ||
+                  link.text.toLowerCase().includes("talk");
+                return (
+                  <a
+                    key={i}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--accent)] bg-[var(--surface-subtle)] hover:bg-[var(--accent-soft)] transition-colors"
+                  >
+                    {isVideo && <Play size={10} className="fill-current" />}
+                    <span>{getLinkLabel(link.url, link.text)}</span>
+                    {!isVideo && <ArrowUpRight size={12} />}
+                  </a>
+                );
+              })}
             </div>
           )}
         </div>
