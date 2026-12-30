@@ -3,6 +3,13 @@
     "category": "Conference & Seminar Talks",
     "items": [
       {
+        "title": "Tempo: Theory and Practice of a Stablecoin Chain",
+        "venue": "CBER Forum",
+        "date": "December 2026",
+        "duration": "33 min",
+        "url": "https://www.youtube.com/watch?v=ZCBN_aKkyf4"
+      },
+      {
         "title": "The Darkest Part of the MEV Dark Forest",
         "venue": "Columbia CryptoEconomics Workshop (CCE)",
         "date": "January 2026",
@@ -11,6 +18,26 @@
         "paperTitle": "Measuring CEX-DEX Extracted Value and Searcher Profitability: The Darkest of the MEV Dark Forest",
         "paperSlug": "measuring-cex-dex-extracted-value-and-searcher-profitability-the-darkest-of-the-mev-dark-forest",
         "paperUrl": "https://arxiv.org/abs/2507.13023"
+      },
+      {
+        "title": "Structural Analysis of MEV-Boost Auctions",
+        "venue": "CBER Forum (CtCe Conference)",
+        "date": "December 2025",
+        "duration": "20 min",
+        "url": "https://www.youtube.com/watch?v=sdmuPvvf7RE",
+        "paperTitle": "Structural Estimation of MEV-Boost Auctions",
+        "paperSlug": "structural-estimation-of-mev-boost-auctions",
+        "paperUrl": "https://www.mechanism-design.org/arch/v011-1/jMID-vol11(1)-01.pdf"
+      },
+      {
+        "title": "A Structural Analysis of MEV-Boost Auctions",
+        "venue": "CBER Forum",
+        "date": "September 2025",
+        "duration": "28 min",
+        "url": "https://www.youtube.com/watch?v=K7DKv_S_SwA",
+        "paperTitle": "Structural Estimation of MEV-Boost Auctions",
+        "paperSlug": "structural-estimation-of-mev-boost-auctions",
+        "paperUrl": "https://www.mechanism-design.org/arch/v011-1/jMID-vol11(1)-01.pdf"
       },
       {
         "title": "Geographically Distributed Auctions",
@@ -23,6 +50,13 @@
         "paperUrl": "https://arxiv.org/abs/2610.18812"
       },
       {
+        "title": "FBC Summit 2025 Talk",
+        "venue": "Fftech Lab @ UCSB",
+        "date": "June 2025",
+        "duration": "22 min",
+        "url": "https://www.youtube.com/watch?v=4Z8o20X3_E8"
+      },
+      {
         "title": "Taxing Externalities without Hurting the Poor",
         "venue": "Virtual Market Design Seminar",
         "date": "April 2025",
@@ -33,6 +67,46 @@
         "paperUrl": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4180522"
       },
       {
+        "title": "The Economics of Censorship Resistance and Multiple Concurrent Proposers",
+        "venue": "Columbia CryptoEconomics Workshop (CCE)",
+        "date": "December 2024",
+        "duration": "93 min (session)",
+        "url": "https://www.youtube.com/watch?v=iuLRi2QYVCQ",
+        "paperTitle": "Censorship Resistance in On-Chain Auctions",
+        "paperSlug": "censorship-resistance-in-on-chain-auctions",
+        "paperUrl": "https://arxiv.org/abs/2301.13321"
+      },
+      {
+        "title": "An Analysis of Intent-Based Markets",
+        "venue": "CBER Forum",
+        "date": "December 2024",
+        "duration": "34 min",
+        "url": "https://www.youtube.com/watch?v=Flw6KKUzuSw",
+        "paperTitle": "An Analysis of Intent-Based Markets",
+        "paperSlug": "an-analysis-of-intent-based-markets",
+        "paperUrl": "https://arxiv.org/abs/2403.02525"
+      },
+      {
+        "title": "How Much Should You Pay for Restaking Security?",
+        "venue": "CBER Forum (joint seminar with Naveen Durvasula)",
+        "date": "October 2024",
+        "duration": "90 min (session)",
+        "url": "https://www.youtube.com/watch?v=e-grfNaFmzA",
+        "paperTitle": "How Much Should You Pay for Restaking Security?",
+        "paperSlug": "how-much-should-you-pay-for-restaking-security",
+        "paperUrl": "https://arxiv.org/abs/2408.00928"
+      },
+      {
+        "title": "New Directions in Transaction Fee Mechanism Design",
+        "venue": "StarkWare",
+        "date": "August 2024",
+        "duration": "26 min",
+        "url": "https://www.youtube.com/watch?v=cRUznwBmW_c",
+        "paperTitle": "Dynamic Transaction Fee Mechanism Design",
+        "paperSlug": "dynamic-transaction-fee-mechanism-design",
+        "paperUrl": "https://arxiv.org/abs/2301.13406"
+      },
+      {
         "title": "Centralization in Attester-Proposer Separation",
         "venue": "MEV-SBC '24 (Flashbots)",
         "date": "August 2024",
@@ -41,6 +115,26 @@
         "paperTitle": "The Centralizing Effects of Private Order Flow on Proposer-Builder Separation",
         "paperSlug": "the-centralizing-effects-of-private-order-flow-on-proposer-builder-separation",
         "paperUrl": "https://arxiv.org/abs/2305.19150"
+      },
+      {
+        "title": "Taxing Externalities without Hurting the Poor",
+        "venue": "Virtual Seminar in Economic Theory (VSET)",
+        "date": "May 2024",
+        "duration": "76 min",
+        "url": "https://www.youtube.com/watch?v=mNHU5GgtD2M",
+        "paperTitle": "Taxing Externalities without Hurting the Poor",
+        "paperSlug": "taxing-externalities-without-hurting-the-poor",
+        "paperUrl": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4180522"
+      },
+      {
+        "title": "Microstructure of Ethereum",
+        "venue": "CBER Forum",
+        "date": "March 2024",
+        "duration": "70 min",
+        "url": "https://www.youtube.com/watch?v=Z1u1obyqx3E",
+        "paperTitle": "Strategic Advantages for Integrated Builders in MEV-Boost",
+        "paperSlug": "strategic-advantages-for-integrated-builders-in-mev-boost",
+        "paperUrl": "https://arxiv.org/abs/2311.09083"
       },
       {
         "title": "An Economic Definition for Censorship Resistance",
@@ -103,6 +197,13 @@
         "paperUrl": "http://arxiv.org/abs/1508.03080"
       },
       {
+        "title": "Competition and Simple Auctions",
+        "venue": "Simons Institute for the Theory of Computing, UC Berkeley",
+        "date": "October 2015",
+        "duration": "33 min",
+        "url": "https://www.youtube.com/watch?v=ytlSDUxF988"
+      },
+      {
         "title": "Private Equilibrium Release, Large Games and No-Regret Learning",
         "venue": "Northwestern CS Theory Group Seminar",
         "date": "December 2012",
@@ -111,6 +212,51 @@
         "paperTitle": "Mechanism Design in Large Games: Incentives and Privacy",
         "paperSlug": "mechanism-design-in-large-games-incentives-and-privacy",
         "paperUrl": "https://arxiv.org/abs/1207.4084"
+      }
+    ]
+  },
+  {
+    "category": "Panels & Discussions",
+    "items": [
+      {
+        "title": "Columbia CryptoEconomics Workshop — Closing Panel",
+        "venue": "Columbia Engineering (CCE)",
+        "date": "January 2026",
+        "duration": "38 min",
+        "url": "https://www.youtube.com/watch?v=pGPtD078a0A",
+        "description": "With Austin Campbell (NYU) and Joshua Rudolf (Ethereum Foundation); moderated by David Hoffman (Bankless)."
+      },
+      {
+        "title": "Beyond the Block II: Panel Debate — Market Equilibrium",
+        "venue": "Titan (Brussels)",
+        "date": "July 2024",
+        "duration": "31 min",
+        "url": "https://www.youtube.com/watch?v=0H95aYhXS60",
+        "description": "With Alex Watts (FastLane), Nathan Worsley (Convexity), and Josh Bowen (Astria); moderated by Swapnil Raj (Nethermind)."
+      },
+      {
+        "title": "Guest Panelist: \"Information Design in Smooth Games\" (Alex Smolin)",
+        "venue": "Virtual Seminar in Economic Theory (VSET)",
+        "date": "May 2024",
+        "duration": "77 min",
+        "url": "https://www.youtube.com/watch?v=gG2z02LfN8o",
+        "description": "Guest panelist alongside Fedor Sandomirskiy for Alex Smolin's seminar presentation."
+      },
+      {
+        "title": "Nerdsniping the Academic Mempool",
+        "venue": "MEV-SBC '23 (Flashbots)",
+        "date": "August 2023",
+        "duration": "48 min",
+        "url": "https://www.youtube.com/watch?v=dyUmhxSqvyI",
+        "description": "Panel discussion with Alejo Salles, Andrew Miller, and Neha Narula on open research questions in MEV and blockchains."
+      },
+      {
+        "title": "Guest Panelist: \"Selling to a Group\" (Nima Haghpanah)",
+        "venue": "Virtual Seminar in Economic Theory (VSET)",
+        "date": "November 2021",
+        "duration": "74 min",
+        "url": "https://www.youtube.com/watch?v=p2K14w1UBdE",
+        "description": "Guest panelist alongside Alex Smolin for Nima Haghpanah's seminar presentation."
       }
     ]
   },
@@ -136,6 +282,14 @@
         "description": "Dedicated payment rails, multi-stablecoin liquidity, predictable fees, micropayments, and agentic payments."
       },
       {
+        "title": "AI Agents Need Crypto Payment Rails",
+        "venue": "Fraction AI Podcast",
+        "date": "March 2026",
+        "duration": "62 min",
+        "url": "https://www.youtube.com/watch?v=87NR2sfFiB8",
+        "description": "Conversation with Shashank Yadav on why autonomous AI agents need programmable crypto payment rails."
+      },
+      {
         "title": "Tempo: The Payment-First Blockchain",
         "venue": "The Coordinate, Ep. 5 (Eigen Labs)",
         "date": "February 2026",
@@ -150,6 +304,16 @@
         "duration": "60 min",
         "url": "https://www.youtube.com/watch?v=WkbKl1phwzY",
         "description": "Payment-optimized blockchains, stablecoin interoperability, and transaction user experience."
+      },
+      {
+        "title": "Decentralized Exchange (DEX) Aggregators and Solvers",
+        "venue": "Owl Explains Podcast (Ava Labs × CBER, Ep. 8)",
+        "date": "December 2024",
+        "url": "https://open.spotify.com/episode/6gMspisht2n1Daue5uay3T",
+        "description": "Discussion on intent-based markets, DEX aggregators, and solver competition.",
+        "paperTitle": "An Analysis of Intent-Based Markets",
+        "paperSlug": "an-analysis-of-intent-based-markets",
+        "paperUrl": "https://arxiv.org/abs/2403.02525"
       },
       {
         "title": "MEV, Mechanism Design & the Censorship Problem",

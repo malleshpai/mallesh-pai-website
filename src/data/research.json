@@ -62,7 +62,12 @@
             "url": null
           }
         ],
-        "links": [],
+        "links": [
+          {
+            "text": "Talk (CBER)",
+            "url": "https://www.youtube.com/watch?v=Flw6KKUzuSw"
+          }
+        ],
         "abstract": "Mechanisms for decentralized finance on blockchains suffer from various problems, including suboptimal price execution for users, latency, and a worse user experience compared to their centralized counterparts. Recently, off-chain marketplaces, colloquially called `intent markets,' have been proposed as a solution to these problems. In these markets, agents called solvers compete to satisfy user orders, which may include complicated user-specified conditions. We provide two formal models of solvers' strategic behavior: one probabilistic and another deterministic. In our first model, solvers initially pay upfront costs to enter a Dutch auction to fill the user's order and then exert congestive, costly effort to search for prices for the user. Our results show that the costs incurred by solvers result in restricted entry in the market. Further, in the presence of costly effort and congestion, our results counter-intuitively show that a planner who aims to maximize user welfare may actually prefer to restrict entry, resulting in limited oligopoly. We then introduce an alternative, optimization-based deterministic model which corroborates these results. We conclude with extensions of our model to other auctions within blockchains and non-cryptocurrency applications, such as the US SEC's Proposal 615."
       },
       {
@@ -75,7 +80,12 @@
             "url": "https://www.linkedin.com/in/max-resnick"
           }
         ],
-        "links": [],
+        "links": [
+          {
+            "text": "Talk (StarkWare)",
+            "url": "https://www.youtube.com/watch?v=cRUznwBmW_c"
+          }
+        ],
         "abstract": ""
       },
       {
@@ -139,6 +149,10 @@
           {
             "text": "Code & Data",
             "url": "https://github.com/malleshpai/Structural-Estimation-of-MEV-Boost"
+          },
+          {
+            "text": "Talk (CBER)",
+            "url": "https://www.youtube.com/watch?v=sdmuPvvf7RE"
           }
         ],
         "abstract": "Roughly 90% of Ethereum blocks are built through MEV-Boost, an open English auction in which proposers sell block-building rights in real time; revenues since September 2022 total roughly $2.1 billion. We conduct a first formal econometric analysis of these auctions. We describe the market structure, assemble auction data from several sources, and estimate the distribution of bidders' values using methods from the structural empirical auctions literature. Integrated builders (affiliated with high-frequency trading firms) have systematically higher values than non-integrated builders and are more responsive to price volatility. These estimates enable counterfactual analysis of alternative auction formats, such as first-price sealed-bid auctions."
@@ -540,7 +554,12 @@
             "url": null
           }
         ],
-        "links": [],
+        "links": [
+          {
+            "text": "Talk (CBER)",
+            "url": "https://www.youtube.com/watch?v=e-grfNaFmzA"
+          }
+        ],
         "abstract": "Restaking protocols aggregate pooled stake to secure multiple services simultaneously, raising the question of how much security a restaked service should purchase and how to structure token-based incentives. We expand game-theoretic models of restaking security to incorporate strategic node operators and attackers facing submodular profits across services, showing how incentive design can avoid large-scale cascading failures without excessive overcollateralization."
       },
       {
@@ -570,7 +589,12 @@
             "url": "https://www.linkedin.com/in/max-resnick"
           }
         ],
-        "links": [],
+        "links": [
+          {
+            "text": "Talk (CBER)",
+            "url": "https://www.youtube.com/watch?v=Z1u1obyqx3E"
+          }
+        ],
         "abstract": ""
       },
       {
@@ -665,6 +689,10 @@
           {
             "text": "Talk (Virtual Market Design)",
             "url": "https://www.youtube.com/watch?v=a_X0e3tFkEA"
+          },
+          {
+            "text": "Talk (VSET)",
+            "url": "https://www.youtube.com/watch?v=mNHU5GgtD2M"
           }
         ],
         "abstract": ""

@@ -38,8 +38,22 @@ function toId(label: string): string {
 
 function toShortLabel(category: string): string {
   if (category === "Conference & Seminar Talks") return "Talks & Seminars";
+  if (category === "Panels & Discussions") return "Panels";
   if (category === "Podcasts & Interviews") return "Podcasts";
   return category;
+}
+
+function getUnitLabel(category: string, count: number): string {
+  const lower = category.toLowerCase();
+  if (lower.includes("podcast")) return count === 1 ? "episode" : "episodes";
+  if (lower.includes("panel")) return count === 1 ? "panel" : "panels";
+  return count === 1 ? "talk" : "talks";
+}
+
+function getMediaLabel(url: string): string {
+  if (url.includes("spotify.com")) return "Listen on Spotify";
+  if (url.includes("podcasts.apple.com")) return "Listen on Apple Podcasts";
+  return "Watch on YouTube";
 }
 
 export default async function TalksPage() {
@@ -59,8 +73,9 @@ export default async function TalksPage() {
           Talks &amp; Appearances
         </h1>
         <p className="mt-3 text-[0.98rem] text-[var(--ink-body)] leading-relaxed max-w-2xl">
-          Selected recorded conference talks, academic seminars, and podcast
-          conversations, with links to related papers where applicable.
+          Selected recorded conference talks, academic seminars, panel
+          discussions, and podcast conversations, with links to related papers
+          where applicable.
         </p>
       </header>
 
@@ -79,14 +94,7 @@ export default async function TalksPage() {
                   {section.category}
                 </h2>
                 <span className="text-xs tabular-nums text-[var(--ink-muted)] shrink-0">
-                  {section.items.length}{" "}
-                  {section.category.toLowerCase().includes("podcast")
-                    ? section.items.length === 1
-                      ? "episode"
-                      : "episodes"
-                    : section.items.length === 1
-                      ? "talk"
-                      : "talks"}
+                  {section.items.length} {getUnitLabel(section.category, section.items.length)}
                 </span>
               </div>
 
@@ -138,7 +146,7 @@ export default async function TalksPage() {
                         className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium text-[var(--ink-body)] hover:text-[var(--accent)] bg-[var(--surface-subtle)] hover:bg-[var(--accent-soft)] transition-colors"
                       >
                         <Play size={11} className="fill-current" />
-                        <span>Watch on YouTube</span>
+                        <span>{getMediaLabel(item.url)}</span>
                       </a>
 
                       {item.paperTitle && item.paperSlug && (
