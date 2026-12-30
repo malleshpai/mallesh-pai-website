@@ -163,7 +163,7 @@ export default async function TalksPage() {
 
                       {item.essayTitle && item.essaySlug && (
                         <Link
-                          href={`/personal/${item.essaySlug}`}
+                          href={`/writing/${item.essaySlug}`}
                           className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--accent)] bg-[var(--surface-subtle)] hover:bg-[var(--accent-soft)] transition-colors max-w-full"
                         >
                           <FileText size={12} className="shrink-0" />

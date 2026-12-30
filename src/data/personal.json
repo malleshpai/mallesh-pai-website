@@ -1,6 +1,6 @@
 {
   "personal": {
-    "title": "Personal",
+    "title": "Writing",
     "content": "Essays, reflections, and occasional long-form writing."
   },
   "articles": [
@@ -187,7 +187,7 @@
           "links": [
             {
               "text": "correspondent banking",
-              "href": "/personal/cross-border-payments-and-medici-plumbing"
+              "href": "/writing/cross-border-payments-and-medici-plumbing"
             },
             {
               "text": "NSA",

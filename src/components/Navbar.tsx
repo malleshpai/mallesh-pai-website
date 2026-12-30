@@ -9,8 +9,8 @@ const navLinks = [
   { name: "Home", href: "/" },
   { name: "Research", href: "/research" },
   { name: "Talks", href: "/talks" },
+  { name: "Writing", href: "/writing" },
   { name: "CV", href: "/cv" },
-  { name: "Personal", href: "/personal" },
 ];
 
 export default function Navbar() {

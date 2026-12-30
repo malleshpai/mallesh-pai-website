@@ -28,14 +28,14 @@ async function getPersonalData(): Promise<PersonalData> {
   return JSON.parse(fileContents);
 }
 
-export default async function PersonalPage() {
+export default async function WritingPage() {
   const data = await getPersonalData();
 
   return (
     <div className="py-10 md:py-14">
       <header className="pb-8 border-b border-[var(--border)]">
         <h1 className="font-serif text-4xl font-medium tracking-[-0.02em] text-[var(--ink)]">
-          Personal
+          Writing
         </h1>
         <p className="mt-3 text-[0.98rem] text-[var(--ink-body)] leading-relaxed max-w-2xl">
           {data.personal.content}
@@ -46,7 +46,7 @@ export default async function PersonalPage() {
         {data.articles.map((article, index) => (
           <article key={article.slug} className="flex flex-col">
             <Link
-              href={`/personal/${article.slug}`}
+              href={`/writing/${article.slug}`}
               className="group flex flex-col flex-1"
             >
               {article.coverImage && (

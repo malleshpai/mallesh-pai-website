@@ -143,11 +143,11 @@ export default async function PersonalArticlePage({
     <div className="py-10 md:py-14 max-w-2xl mx-auto">
       <div className="flex items-center justify-between gap-4 mb-8">
         <Link
-          href="/personal"
+          href="/writing"
           className="inline-flex items-center gap-1.5 text-sm text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors"
         >
           <ArrowLeft size={14} />
-          <span>Personal</span>
+          <span>Writing</span>
         </Link>
 
         {article.xUrl && (
@@ -311,11 +311,11 @@ export default async function PersonalArticlePage({
 
       <div className="mt-14 pt-8 border-t border-[var(--border)] flex items-center justify-between gap-4">
         <Link
-          href="/personal"
+          href="/writing"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--ink-muted)] hover:text-[var(--accent)] transition-colors"
         >
           <ArrowLeft size={14} />
-          <span>Back to Personal</span>
+          <span>Back to Writing</span>
         </Link>
 
         {article.xUrl && (
